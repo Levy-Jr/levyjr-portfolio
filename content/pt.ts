@@ -508,7 +508,7 @@ export const pt = {
     },
     sharedExperience: {
       title: "O que esses projetos têm em comum",
-      listTitle: "Pontos:",
+      listTitle: "Pontos principais:",
       description:
         "Esses projetos envolveram mais do que desenvolvimento de interface. Em diferentes níveis, trabalhei com deploy, domínio, SSL, integrações de pagamento, rastreamento, webhooks, VPS, Coolify, manutenção e ajustes após publicação.",
       items: [
