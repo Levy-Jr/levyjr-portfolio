@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
+import { trackingLinks } from "./lib/tracking-links";
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return [{ source: "/", destination: "/pt", permanent: true }]
+    return [
+      { source: "/", destination: "/pt", permanent: true },
+      ...trackingLinks,
+    ]
   },
   async headers() {
     return [

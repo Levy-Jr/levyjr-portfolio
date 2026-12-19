@@ -2,7 +2,7 @@
 
 The question to answer each month is which profile, post or application led to case study visits, CV clicks or email clicks. A click records intent. Only a reply, interview or offer confirms a hiring outcome.
 
-## Share these links
+## Attribution examples
 
 | Placement | URL |
 | --- | --- |
@@ -11,7 +11,24 @@ The question to answer each month is which profile, post or application led to c
 | LinkedIn post | `https://levyjr.com/pt/projects/viralizaaigo-checkout?utm_source=linkedin&utm_medium=social&utm_campaign=technical_content&utm_content=post_webhooks_01` |
 | Gupy application | `https://levyjr.com/pt?utm_source=gupy&utm_medium=referral&utm_campaign=job_application&utm_content=portfolio_field` |
 
-Use [Campaign URL Builder](https://ga-dev-tools.google/campaign-url-builder/) with lowercase values and underscores. Source identifies the platform, medium the distribution method, campaign the activity and content the placement or individual post. Use a fresh content value for each post. Change /pt to /en for English audiences. The root redirects to /pt with its query intact. Tag only links shared outside the site. Keep names, email addresses, application IDs and private details out of URLs. A forwarded link still carries its original tags.
+## Short links
+
+Use these on external sites only. They redirect once with HTTP 307 and supply all four campaign parameters. Visitors see the full URL after opening a link. The regular / route still redirects permanently to /pt and preserves query parameters.
+
+| Placement | Path on https://levyjr.com |
+| --- | --- |
+| GitHub profile and profile README | `/github`, `/github-readme` |
+| LinkedIn profile, Featured and About | `/linkedin`, `/linkedin-featured`, `/linkedin-about` |
+| Portfolio link inside each CV | `/cv-pt`, `/cv-en` |
+| Application portfolio field | `/apply/gupy`, `/apply/linkedin`, `/apply/indeed` |
+| LinkedIn posts leading to Viralizaaigo | `/go/webhooks`, `/go/webhook-retries`, `/go/webhook-security`, `/go/webhook-idempotency`, `/go/checkout`, `/go/payments` |
+| LinkedIn post leading to FX Softwares | `/go/coolify` |
+| LinkedIn posts leading to the homepage | `/go/portfolio`, `/go/analytics` |
+| LinkedIn post leading to the project list | `/go/maintenance` |
+
+Keep the existing PDF download links inside the portfolio. The CV shortcuts bring readers back to the portfolio. All destinations are Portuguese except /cv-en.
+
+For a new LinkedIn post, add a unique English slug and an existing localized destination to `posts` in `lib/tracking-links.ts`. Deploy and check the redirect before sharing. For example, `/go/webhook-retries` sets `utm_content=post_webhook_retries_01`. Reusing a link combines posts in GA4. Avoid names, email addresses, application IDs and private details in URLs. Forwarded links retain their original attribution.
 
 ## Before live collection
 
