@@ -1,3 +1,4 @@
+import { contactEvent, trackLink } from "@/lib/analytics"
 import type { Dictionary } from "@/content"
 import Link from "next/link"
 
@@ -42,6 +43,7 @@ const ContactOptionsSection = ({ copy }: ContactOptionsSectionProps) => (
             {item.href.startsWith("/") ? (
               <Link
                 className={contactOptionClassName}
+                {...trackLink("contact_options", contactEvent(item.href))}
                 href={item.href}
                 download
               >
@@ -50,6 +52,7 @@ const ContactOptionsSection = ({ copy }: ContactOptionsSectionProps) => (
             ) : (
               <a
                 className={contactOptionClassName}
+                {...trackLink("contact_options", contactEvent(item.href))}
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -16,7 +16,34 @@ export const en = {
     downloadCv: "Download CV",
   },
   footer: {
-    copyright: "Levy Gomes — Web Developer.",
+    copyright: "Levy Gomes — Web Developer",
+    privacy: "Privacy Policy",
+  },
+  privacy: {
+    updated: "Last updated December 19, 2026",
+    intro: "I use this portfolio’s traffic statistics to understand how people find my work and which projects interest them most.",
+    preferences: {
+      title: "Your preference in this browser",
+      enabled: "Analytics is enabled.",
+      disabled: "Analytics is disabled.",
+      unavailable: "Analytics is unavailable. This site sends no events to Google Analytics.",
+      enable: "Enable analytics",
+      disable: "Disable analytics",
+      error: "Could not save your preference in this browser.",
+      note: "The page reloads when you change this setting. This browser remembers your choice until you change it or clear site data. Disabling analytics stops future measurement and leaves existing cookies and previously collected data in place.",
+    },
+    dataTitle: "What data is collected?",
+    data: "When analytics is enabled, I use Google Tag Manager to send information about visits to Google Analytics.",
+    items: [
+      "Where visits come from, pages viewed and time spent interacting with the site.",
+      "Device type, browser, language and approximate location.",
+      "Projects viewed, language changes and clicks on CV, contact and social links.",
+    ],
+    processingTitle: "Cookies and storage",
+    processing: "Google Analytics uses cookies to recognize visits and sessions. Google may process this data outside Brazil. I’ve set Google Analytics to retain individual user and event data for two months. New visits don’t restart that period for the user identifier. Aggregate reports may remain available longer.",
+    google: "Google Privacy Policy",
+    contactTitle: "Your rights and contact information",
+    contact: "I’m Levy Gomes, the person responsible for this portfolio. You can contact me with questions or to exercise your rights under Brazil’s General Data Protection Law (LGPD), including requesting access to or correction of your data.",
   },
 
   homePage: {

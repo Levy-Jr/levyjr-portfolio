@@ -1,3 +1,4 @@
+import { trackLink } from "@/lib/analytics"
 import type { Dictionary } from "@/content"
 import { cn } from "@/lib/utils"
 import DownloadCV from "@/public/baixar-curriculo.svg"
@@ -31,6 +32,7 @@ const ContactSection = ({ copy, cvHref, cvLabel }: ContactSectionProps) => (
     <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
       <Link
         className={cn(controlClassName, "bg-main-orange")}
+        {...trackLink("home_contact", "cv_download")}
         href={cvHref}
         download
       >
@@ -39,6 +41,7 @@ const ContactSection = ({ copy, cvHref, cvLabel }: ContactSectionProps) => (
       </Link>
 
       <a
+        {...trackLink("home_contact", "email_click")}
         href="mailto:levyjrdev@gmail.com"
         target="_blank"
         rel="noopener noreferrer"
@@ -48,12 +51,12 @@ const ContactSection = ({ copy, cvHref, cvLabel }: ContactSectionProps) => (
         <Image src={Email} alt="" width={24} height={24} />
       </a>
 
-      <a href="https://www.linkedin.com/in/levy-gomes/" target="_blank" rel="noopener noreferrer" className={cn(controlClassName, "bg-main-orange")}>
+      <a {...trackLink("home_contact", "linkedin_click")} href="https://www.linkedin.com/in/levy-gomes/" target="_blank" rel="noopener noreferrer" className={cn(controlClassName, "bg-main-orange")}>
         {copy.linkedinButton}
         <Image src={LinkedIn} alt="" width={24} height={24} />
       </a>
 
-      <a href="https://github.com/Levy-Jr/" target="_blank" rel="noopener noreferrer" className={cn(controlClassName, "gradient-border")}>
+      <a {...trackLink("home_contact", "github_click")} href="https://github.com/Levy-Jr/" target="_blank" rel="noopener noreferrer" className={cn(controlClassName, "gradient-border")}>
         {copy.githubButton}
         <Image src={GitHub} alt="" width={24} height={24} />
       </a>

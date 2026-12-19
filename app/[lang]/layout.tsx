@@ -1,3 +1,4 @@
+import Analytics from "@/components/analytics"
 import Footer from "@/components/footer"
 import Header from "@/components/header"
 import JsonLd from "@/components/json-ld"
@@ -58,6 +59,7 @@ export default async function RootLayout({
       <body
         className={`${instrumentsSans.className} min-h-screen flex flex-col text-white bg-black-bg`}
       >
+        <Analytics />
         <JsonLd data={identityJsonLd} />
         <Header copy={dict.nav} lang={lang} />
         {children}

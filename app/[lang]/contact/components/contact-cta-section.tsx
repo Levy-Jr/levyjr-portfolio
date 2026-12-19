@@ -1,3 +1,4 @@
+import { trackLink } from "@/lib/analytics"
 import type { Dictionary } from "@/content"
 import GradientBorderLink from "@/components/gradient-border-link"
 import DownloadCV from "@/public/baixar-curriculo.svg"
@@ -26,7 +27,7 @@ const ContactCtaSection = ({ copy, cvHref, lang }: ContactCtaSectionProps) => (
     </p>
 
     <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-      <GradientBorderLink className="w-full sm:w-auto" href={cvHref} download>
+      <GradientBorderLink className="w-full sm:w-auto" {...trackLink("contact_cta", "cv_download")} href={cvHref} download>
         {copy.secondaryButton}
         <Image src={DownloadCV} alt="" width={24} height={24} />
       </GradientBorderLink>

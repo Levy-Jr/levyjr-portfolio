@@ -1,3 +1,4 @@
+import { trackLink } from "@/lib/analytics"
 import type { Dictionary } from "@/content"
 import { cn } from "@/lib/utils"
 import DownloadCV from "@/public/baixar-curriculo.svg"
@@ -41,6 +42,7 @@ const AboutCtaSection = ({
     <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
       <Link
         className={cn(controlClassName, "bg-main-orange")}
+        {...trackLink("about_cta", "cv_download")}
         href={cvHref}
         download
       >
@@ -50,6 +52,7 @@ const AboutCtaSection = ({
 
       <a
         className={cn(controlClassName, "gradient-border")}
+        {...trackLink("about_cta", "email_click")}
         href="mailto:levyjrdev@gmail.com"
         target="_blank"
         rel="noopener noreferrer"
@@ -60,6 +63,7 @@ const AboutCtaSection = ({
 
       <a
         className={cn(controlClassName, "bg-main-orange")}
+        {...trackLink("about_cta", "linkedin_click")}
         href="https://www.linkedin.com/in/levy-gomes/"
         target="_blank"
         rel="noopener noreferrer"
@@ -70,6 +74,7 @@ const AboutCtaSection = ({
 
       <a
         className={cn(controlClassName, "gradient-border")}
+        {...trackLink("about_cta", "github_click")}
         href="https://github.com/Levy-Jr/"
         target="_blank"
         rel="noopener noreferrer"

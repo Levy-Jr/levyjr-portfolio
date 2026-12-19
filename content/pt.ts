@@ -16,7 +16,34 @@ export const pt = {
     downloadCv: "Baixar currículo",
   },
   footer: {
-    copyright: "Levy Gomes — Desenvolvedor Web.",
+    copyright: "Levy Gomes — Desenvolvedor Web",
+    privacy: "Política de Privacidade",
+  },
+  privacy: {
+    updated: "Última atualização em 19 de dezembro de 2026",
+    intro: "Uso as estatísticas deste portfólio para entender como as pessoas encontram meu trabalho e quais projetos despertam mais interesse.",
+    preferences: {
+      title: "Sua preferência neste navegador",
+      enabled: "A análise de navegação está ativada.",
+      disabled: "A análise de navegação está desativada.",
+      unavailable: "A análise de navegação está indisponível e nenhum evento é enviado ao Google Analytics.",
+      enable: "Ativar análise",
+      disable: "Desativar análise",
+      error: "Não foi possível salvar sua preferência neste navegador.",
+      note: "Ao mudar sua preferência, a página será recarregada. A escolha fica salva neste navegador até você alterá-la ou limpar os dados do site. Desativar a análise interrompe novas medições, mas mantém os cookies e os dados já coletados.",
+    },
+    dataTitle: "Quais dados são coletados?",
+    data: "Quando a análise está ativa, uso o Google Tag Manager para enviar ao Google Analytics informações sobre as visitas ao site.",
+    items: [
+      "Origem da visita, páginas acessadas e tempo de interação.",
+      "Tipo de dispositivo, navegador, idioma e localização aproximada.",
+      "Projetos visitados, mudanças de idioma e cliques em links de currículo, contato e redes sociais.",
+    ],
+    processingTitle: "Cookies e armazenamento",
+    processing: "O Google Analytics usa cookies para reconhecer visitas e sessões. O Google pode processar esses dados fora do Brasil. Configurei o Google Analytics para manter dados individuais de usuários e eventos por dois meses. Novas visitas não reiniciam esse prazo para o identificador do usuário. Relatórios agregados podem permanecer disponíveis por mais tempo.",
+    google: "Política de Privacidade do Google",
+    contactTitle: "Seus direitos e contato",
+    contact: "Sou Levy Gomes, responsável por este portfólio. Para tirar dúvidas ou exercer seus direitos previstos na Lei Geral de Proteção de Dados (LGPD), como solicitar acesso ou correção dos seus dados, entre em contato comigo.",
   },
   homePage: {
     hero: {

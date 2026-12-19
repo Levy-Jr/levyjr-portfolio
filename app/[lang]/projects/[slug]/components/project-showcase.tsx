@@ -1,3 +1,4 @@
+import { trackLink } from "@/lib/analytics"
 import type { Dictionary } from "@/content"
 import FxSoftwaresImage from "@/public/home/fx-software.webp"
 import ViralizaaigoImage from "@/public/home/viralizaai.webp"
@@ -27,6 +28,7 @@ const ProjectShowcase = ({ project, stackTitle }: ProjectShowcaseProps) => {
     >
       <a
         className="group relative block aspect-[1210/642] overflow-hidden rounded-[clamp(1rem,4vw,3.125rem)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        {...trackLink("project_showcase", "project_live_click", project.slug)}
         href={project.links.live}
         target="_blank"
         rel="noopener noreferrer"

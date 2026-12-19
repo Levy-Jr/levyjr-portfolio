@@ -1,5 +1,6 @@
 "use client"
 
+import { trackLink } from "@/lib/analytics"
 import type { Dictionary } from "@/content"
 import { getLocalizedPathname } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -68,6 +69,7 @@ const Header = ({ copy, lang }: HeaderProps) => {
             "transition-colors hover:text-white",
             lang === "pt" && "text-white",
           )}
+          {...trackLink("header", "language_change")}
           href={getLocalizedPathname(pathname, "pt")}
         >
           PT
@@ -78,6 +80,7 @@ const Header = ({ copy, lang }: HeaderProps) => {
             "transition-colors hover:text-white",
             lang === "en" && "text-white",
           )}
+          {...trackLink("header", "language_change")}
           href={getLocalizedPathname(pathname, "en")}
         >
           EN

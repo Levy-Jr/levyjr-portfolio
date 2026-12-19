@@ -1,3 +1,4 @@
+import { trackLink } from "@/lib/analytics"
 import type { Dictionary } from "@/content"
 import { cn } from "@/lib/utils"
 import BackArrow from "@/public/pagina-do-projetos/arrow-gray.svg"
@@ -86,6 +87,7 @@ const ProjectHero = ({
         {previousProject && (
           <Link
             className="group flex min-w-0 max-w-[45%] items-center gap-3 text-sm transition-colors hover:text-[#C3C2B7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
+            {...trackLink("project_hero", "project_navigation", previousProject.slug)}
             href={`/${lang}/projects/${previousProject.slug}`}
             scroll={false}
           >
@@ -106,6 +108,7 @@ const ProjectHero = ({
           <Link
             className="group ml-auto flex min-w-0 max-w-[45%] items-center justify-end gap-3 text-right text-sm transition-colors hover:text-[#C3C2B7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
             scroll={false}
+            {...trackLink("project_hero", "project_navigation", nextProject.slug)}
             href={`/${lang}/projects/${nextProject.slug}`}
           >
             <span className="min-w-0 break-words">{nextProject.title}</span>

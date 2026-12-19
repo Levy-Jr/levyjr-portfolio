@@ -1,3 +1,4 @@
+import { trackLink } from "@/lib/analytics"
 import type { Dictionary } from "@/content"
 import AgrocapixabaImage from "@/public/projetos/agrocapixaba-filmes.webp"
 import ViralizaaigoLandingPageImage from "@/public/projetos/viralizaigo-landing-page.webp"
@@ -42,6 +43,7 @@ const AdditionalProjectsSection = ({
           <article>
             <a
               className="group relative block aspect-366/196 overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              {...trackLink("additional_projects", "project_live_click", project.slug)}
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
