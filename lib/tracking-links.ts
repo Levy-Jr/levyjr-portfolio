@@ -1,34 +1,34 @@
 const checkout = "/pt/projects/viralizaaigo-checkout"
 const fx = "/pt/projects/fxsoftwares"
 
-// Add a new slug for each post. Keep published slugs and destinations stable.
-const posts = [
-  { slug: "webhooks", destination: checkout },
-  { slug: "webhook-retries", destination: checkout },
-  { slug: "webhook-security", destination: checkout },
-  { slug: "webhook-idempotency", destination: checkout },
-  { slug: "checkout", destination: checkout },
-  { slug: "payments", destination: checkout },
-  { slug: "coolify", destination: fx },
-  { slug: "portfolio", destination: "/pt" },
-  { slug: "analytics", destination: "/pt" },
-  { slug: "maintenance", destination: "/pt/projects" },
-]
+// Only posts with a destination other than the Portuguese homepage need an entry.
+const postDestinations = new Map([
+  ["webhooks", checkout],
+  ["webhook-retries", checkout],
+  ["webhook-security", checkout],
+  ["webhook-idempotency", checkout],
+  ["checkout", checkout],
+  ["payments", checkout],
+  ["coolify", fx],
+  ["maintenance", "/pt/projects"],
+])
 
-function trackingLink(
-  source: string,
-  destination: string,
+function campaignParams(
   platform: string,
   medium: string,
   campaign: "professional_profile" | "technical_content" | "job_application",
   content: string,
 ) {
-  const query = new URLSearchParams({
+  return new URLSearchParams({
     utm_source: platform,
     utm_medium: medium,
     utm_campaign: campaign,
     utm_content: content,
   })
+}
+
+function trackingLink(source: string, destination: string, ...params: Parameters<typeof campaignParams>) {
+  const query = campaignParams(...params)
   return { source, destination: `${destination}?${query}`, permanent: false }
 }
 
@@ -41,10 +41,24 @@ export const trackingLinks = [
   ...["pt", "en"].map((lang) =>
     trackingLink(`/cv-${lang}`, `/${lang}`, "resume", "document", "job_application", `cv_${lang}`),
   ),
-  ...["gupy", "linkedin", "indeed"].map((platform) =>
-    trackingLink(`/apply/${platform}`, "/pt", platform, "referral", "job_application", "portfolio_field"),
-  ),
-  ...posts.map(({ slug, destination }) =>
-    trackingLink(`/go/${slug}`, destination, "linkedin", "social", "technical_content", `post_${slug.replaceAll("-", "_")}_01`),
-  ),
 ]
+
+export function campaignRedirect(request: Request, kind: "go" | "apply", slug: string) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    return new Response(null, { status: 404 })
+  }
+
+  const destination = kind === "go" ? postDestinations.get(slug) ?? "/pt" : "/pt"
+  const query = kind === "go"
+    ? campaignParams("linkedin", "social", "technical_content", `post_${slug.replaceAll("-", "_")}_01`)
+    : campaignParams(slug, "referral", "job_application", "portfolio_field")
+
+  // Keep preview and referral parameters without overriding the link's attribution.
+  for (const [key, value] of new URL(request.url).searchParams) {
+    if (!key.toLowerCase().startsWith("utm_")) query.append(key, value)
+  }
+  return new Response(null, {
+    status: 307,
+    headers: { Location: `${destination}?${query}` },
+  })
+}

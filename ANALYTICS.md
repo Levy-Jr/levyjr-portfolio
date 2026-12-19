@@ -20,15 +20,21 @@ Use these on external sites only. They redirect once with HTTP 307 and supply al
 | GitHub profile and profile README | `/github`, `/github-readme` |
 | LinkedIn profile, Featured and About | `/linkedin`, `/linkedin-featured`, `/linkedin-about` |
 | Portfolio link inside each CV | `/cv-pt`, `/cv-en` |
-| Application portfolio field | `/apply/gupy`, `/apply/linkedin`, `/apply/indeed` |
+| Application portfolio field | `/apply/{platform}`, e.g. `/apply/gupy` or `/apply/glassdoor` |
 | LinkedIn posts leading to Viralizaaigo | `/go/webhooks`, `/go/webhook-retries`, `/go/webhook-security`, `/go/webhook-idempotency`, `/go/checkout`, `/go/payments` |
 | LinkedIn post leading to FX Softwares | `/go/coolify` |
-| LinkedIn posts leading to the homepage | `/go/portfolio`, `/go/analytics` |
+| LinkedIn posts leading to the homepage | `/go/{slug}`, e.g. `/go/portfolio` or `/go/analytics` |
 | LinkedIn post leading to the project list | `/go/maintenance` |
 
 Keep the existing PDF download links inside the portfolio. The CV shortcuts bring readers back to the portfolio. All destinations are Portuguese except /cv-en.
 
-For a new LinkedIn post, add a unique English slug and an existing localized destination to `posts` in `lib/tracking-links.ts`. Deploy and check the redirect before sharing. For example, `/go/webhook-retries` sets `utm_content=post_webhook_retries_01`. Reusing a link combines posts in GA4. Avoid names, email addresses, application IDs and private details in URLs. Forwarded links retain their original attribution.
+New links under /go and /apply work immediately without a deployment. Use one English slug made of lowercase letters and digits with single hyphens between words. Invalid slugs return 404.
+
+- Use a unique /go slug for each LinkedIn post. For example, `/go/docker-compose` sets `linkedin / social`, campaign `technical_content` and content `post_docker_compose_01`. Reusing a link combines posts in GA4.
+- Use the platform name for applications. For example, `/apply/greenhouse` sets `greenhouse / referral`, campaign `job_application` and content `portfolio_field`.
+- Both routes default to /pt. Only custom post destinations require updating `postDestinations` in `lib/tracking-links.ts` and deploying. Keep existing destinations stable.
+
+Share the short URL without query parameters. Avoid names, email addresses, application IDs and private details in URLs. Forwarded links retain their original attribution.
 
 ## Before live collection
 
