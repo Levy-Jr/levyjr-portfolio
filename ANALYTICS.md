@@ -21,6 +21,7 @@ Use these on external sites only. They redirect once with HTTP 307 and supply al
 | LinkedIn profile, Featured and About | `/linkedin`, `/linkedin-featured`, `/linkedin-about` |
 | Portfolio link inside each CV | `/cv-pt`, `/cv-en` |
 | Application portfolio field | `/apply/{platform}`, e.g. `/apply/gupy` or `/apply/glassdoor` |
+| LinkedIn post about a case study | `/go/{project}` or `/go/{project}/{topic}` |
 | LinkedIn posts leading to Viralizaaigo | `/go/webhooks`, `/go/webhook-retries`, `/go/webhook-security`, `/go/webhook-idempotency`, `/go/checkout`, `/go/payments` |
 | LinkedIn post leading to FX Softwares | `/go/coolify` |
 | LinkedIn posts leading to the homepage | `/go/{slug}`, e.g. `/go/portfolio` or `/go/analytics` |
@@ -32,9 +33,38 @@ New links under /go and /apply work immediately without a deployment. Use one En
 
 - Use a unique /go slug for each LinkedIn post. For example, `/go/docker-compose` sets `linkedin / social`, campaign `technical_content` and content `post_docker_compose_01`. Reusing a link combines posts in GA4.
 - Use the platform name for applications. For example, `/apply/greenhouse` sets `greenhouse / referral`, campaign `job_application` and content `portfolio_field`.
-- Both routes default to /pt. Only custom post destinations require updating `postDestinations` in `lib/tracking-links.ts` and deploying. Keep existing destinations stable.
+- A single /go segment resolves explicit aliases first, then Portuguese case study slugs, then /pt. Applications always lead to /pt.
+- With two segments, the first must be a published Portuguese case study slug. Unknown projects return 404. The second segment is a free topic. For example, `/go/viralizaaigo-checkout/pix-integration` sets `utm_content=post_viralizaaigo_checkout__pix_integration_01`. The double underscore keeps the attribution distinct from a single long slug.
 
 Share the short URL without query parameters. Avoid names, email addresses, application IDs and private details in URLs. Forwarded links retain their original attribution.
+
+## Prompt para o bot
+
+```text
+Use https://levyjr.com como base e escolha o caminho conforme o contexto.
+
+GitHub — /github para o perfil e /github-readme para o README.
+LinkedIn — /linkedin para o perfil, /linkedin-featured para Destaques e /linkedin-about para Sobre.
+Link do portfólio dentro do currículo — /cv-pt ou /cv-en.
+Candidaturas — /apply/{plataforma}, como /apply/greenhouse.
+Post geral no LinkedIn — /go/{assunto}, como /go/docker-compose.
+Post sobre um projeto — /go/{projeto}/{assunto}, como /go/viralizaaigo-checkout/pix-integration.
+Para apresentar o projeto inteiro, use /go/{projeto}.
+
+Copie o identificador exato de /pt/projects/{projeto}. Os atuais são
+viralizaaigo-checkout, fxsoftwares e marques-leao. Se não houver estudo
+de caso, use o formato de post geral. Nunca invente um identificador de projeto.
+
+Links gerais normalmente levam à página inicial. Estes assuntos já têm destino
+próprio e só devem ser usados quando o destino corresponder ao texto.
+- webhooks, webhook-retries, webhook-security, webhook-idempotency, checkout e payments → Viralizaaigo
+- coolify → FX Softwares
+- maintenance → lista de projetos
+
+Crie assuntos em inglês com letras minúsculas, números e hífens simples.
+Use um link diferente por publicação. Entregue a URL completa, sem UTMs.
+O site gera os parâmetros automaticamente. Não inclua dados pessoais na URL.
+```
 
 ## Before live collection
 

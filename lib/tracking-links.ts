@@ -1,7 +1,13 @@
+import { pt } from "../content/pt"
+
+const caseStudies = new Map(
+  pt.projectsPage.featured.projects.map(({ slug, links }) => [slug, links.caseStudy]),
+)
+
 const checkout = "/pt/projects/viralizaaigo-checkout"
 const fx = "/pt/projects/fxsoftwares"
 
-// Only posts with a destination other than the Portuguese homepage need an entry.
+// Explicit aliases take precedence over project slugs on single-segment links.
 const postDestinations = new Map([
   ["webhooks", checkout],
   ["webhook-retries", checkout],
@@ -43,16 +49,31 @@ export const trackingLinks = [
   ),
 ]
 
-export function campaignRedirect(request: Request, kind: "go" | "apply", slug: string) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+export function applicationRedirect(request: Request, platform: string) {
+  if (!validSlug.test(platform)) return new Response(null, { status: 404 })
+
+  const query = campaignParams(platform, "referral", "job_application", "portfolio_field")
+  return redirect(request, "/pt", query)
+}
+
+export function postRedirect(request: Request, slug: string, topic?: string) {
+  if (!validSlug.test(slug) || (topic !== undefined && !validSlug.test(topic))) {
     return new Response(null, { status: 404 })
   }
 
-  const destination = kind === "go" ? postDestinations.get(slug) ?? "/pt" : "/pt"
-  const query = kind === "go"
-    ? campaignParams("linkedin", "social", "technical_content", `post_${slug.replaceAll("-", "_")}_01`)
-    : campaignParams(slug, "referral", "job_application", "portfolio_field")
+  const project = caseStudies.get(slug)
+  const destination = topic ? project : postDestinations.get(slug) ?? project ?? "/pt"
+  if (!destination) return new Response(null, { status: 404 })
 
+  // Double underscores cannot occur in a normalized single-segment slug.
+  const post = (topic ? `${slug}__${topic}` : slug).replaceAll("-", "_")
+  const query = campaignParams("linkedin", "social", "technical_content", `post_${post}_01`)
+  return redirect(request, destination, query)
+}
+
+function redirect(request: Request, destination: string, query: URLSearchParams) {
   // Keep preview and referral parameters without overriding the link's attribution.
   for (const [key, value] of new URL(request.url).searchParams) {
     if (!key.toLowerCase().startsWith("utm_")) query.append(key, value)
